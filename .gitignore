@@ -1,0 +1,16 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Dependencias (por si en el futuro se añade alguna herramienta de build)
+node_modules/
+
+# Archivos de audio de prueba pesados que no deberían versionarse
+assets/*.mp3
+assets/*.wav
+!assets/.gitkeep

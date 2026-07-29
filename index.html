@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visualizador de Audio en Tiempo Real</title>
+  <meta name="description" content="Visualizador de música en tiempo real construido con Web Audio API y Canvas.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  
+
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <header class="app-header">
+    <h1 class="app-title">
+      <span class="title-line">VISUALIZADOR</span>
+      <span class="title-line title-accent">DE AUDIO</span>
+    </h1>
+    <p class="app-subtitle">Web Audio API + Canvas &mdash; análisis de frecuencia en tiempo real</p>
+  </header>
+
+  <main class="stage">
+    <canvas id="visualizer-canvas" aria-label="Visualización gráfica del audio"></canvas>
+
+    <div id="empty-state" class="empty-state">
+      <p>Carga un archivo de audio o activa el micrófono para empezar.</p>
+    </div>
+  </main>
+
+  <section class="control-panel" aria-label="Controles del visualizador">
+
+    <div class="control-group">
+      <span class="control-label">Fuente</span>
+      <div class="control-row">
+        <label class="file-button" for="file-input">
+          <input type="file" id="file-input" accept="audio/*" hidden>
+          Elegir archivo
+        </label>
+        <button id="mic-button" class="btn" type="button" aria-pressed="false">Usar micrófono</button>
+      </div>
+      <p id="track-name" class="track-name">Ningún audio cargado</p>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Reproducción</span>
+      <div class="control-row">
+        <button id="play-button" class="btn btn-icon" type="button" disabled aria-label="Reproducir o pausar">
+          <span id="play-icon">&#9658;</span>
+        </button>
+        <input type="range" id="progress-bar" class="progress-bar" min="0" max="100" value="0" disabled>
+        <span id="time-display" class="time-display">0:00 / 0:00</span>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Modo visual</span>
+      <div class="control-row" id="mode-selector">
+        <button class="btn mode-btn active" type="button" data-mode="bars">Barras</button>
+        <button class="btn mode-btn" type="button" data-mode="wave">Onda</button>
+        <button class="btn mode-btn" type="button" data-mode="circle">Círculo</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <span class="control-label">Sensibilidad</span>
+      <div class="control-row">
+        <input type="range" id="sensitivity-slider" min="50" max="200" value="100" class="progress-bar">
+      </div>
+    </div>
+
+  </section>
+
+  <footer class="app-footer">
+    <p>Construido con JavaScript vanilla, sin dependencias externas.</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

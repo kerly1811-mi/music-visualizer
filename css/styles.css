@@ -1,0 +1,272 @@
+
+
+:root {
+  --color-bg: #0a0a0a;
+  --color-panel: #121212;
+  --color-border: #2a2a2a;
+  --color-amber: #ffb000;
+  --color-amber-dim: #7a5500;
+  --color-text: #e8e0d0;
+  --color-text-dim: #8a8578;
+
+  --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+  --radius: 2px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Textura sutil de líneas de escaneo, evoca un tubo de fósforo */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 50;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Encabezado */
+
+.app-header {
+  padding: 2rem 1.5rem 1rem;
+  text-align: center;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+.title-line {
+  display: block;
+}
+
+.title-accent {
+  color: var(--color-amber);
+  text-shadow: 0 0 12px rgba(255, 176, 0, 0.4);
+}
+
+.app-subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-dim);
+  letter-spacing: 0.02em;
+}
+
+/* Escenario del canvas */
+
+.stage {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  min-height: 320px;
+}
+
+#visualizer-canvas {
+  width: 100%;
+  max-width: 960px;
+  height: 100%;
+  max-height: 480px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: #050505;
+  display: block;
+}
+
+.empty-state {
+  position: absolute;
+  color: var(--color-text-dim);
+  font-size: 0.85rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* Panel de control */
+
+.control-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: var(--color-panel);
+  border-top: 1px solid var(--color-border);
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-text-dim);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.track-name {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Botones */
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--color-amber-dim);
+  color: var(--color-amber);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn.active {
+  border-color: var(--color-amber);
+  color: var(--color-amber);
+}
+
+.btn-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  font-size: 0.9rem;
+}
+
+.file-button {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  background: transparent;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.file-button:hover {
+  border-color: var(--color-amber-dim);
+  color: var(--color-amber);
+}
+
+/* Controles deslizantes */
+
+.progress-bar {
+  flex: 1;
+  appearance: none;
+  height: 2px;
+  background: var(--color-border);
+  border-radius: var(--radius);
+  outline: none;
+  min-width: 80px;
+}
+
+.progress-bar::-webkit-slider-thumb {
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+}
+
+.progress-bar::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-amber);
+  cursor: pointer;
+}
+
+.progress-bar:disabled::-webkit-slider-thumb {
+  background: var(--color-text-dim);
+}
+
+.time-display {
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+  white-space: nowrap;
+}
+
+/* Pie de página */
+
+.app-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.7rem;
+  color: var(--color-text-dim);
+  border-top: 1px solid var(--color-border);
+}
